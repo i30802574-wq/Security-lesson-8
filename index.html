@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookNest — Discover, review, and get AI book picks</title>
+  <meta name="description" content="BookNest is a modern full-stack teaching project: discover books, leave reviews, and get AI-powered recommendations via Gemini." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BookNest — Discover & Review Books" />
+  <meta property="og:description" content="A full-stack teaching project built with Vanilla JS, Express, Supabase, and Gemini AI." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">📚 <span>BookNest</span></a>
+      <nav>
+        <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#books">Books</a></li>
+          <li><a href="#leaderboard">Top Rated</a></li>
+          <li><a href="#ai">AI Picks</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="pill">Teaching project · Full-stack</span>
+        <h1>Find your next favorite book, <em>with a little AI help.</em></h1>
+        <p class="lead">
+          BookNest is a modern, mobile-first web app for discovering, reviewing,
+          and rating books. It's also a complete learning playground for
+          Vanilla JS, Express, Supabase, and the Gemini API.
+        </p>
+        <div class="hero-actions">
+          <a href="#books" class="btn btn-primary">Browse books</a>
+          <a href="#ai" class="btn btn-ghost">Ask the AI</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="stack">
+          <div class="book b1"></div>
+          <div class="book b2"></div>
+          <div class="book b3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section">
+    <div class="container about-grid">
+      <div>
+        <h2 class="section-title">About BookNest</h2>
+        <p>
+          BookNest is designed to teach real-world full-stack patterns: a clean
+          frontend, a secure backend that hides API keys, a Postgres database
+          with Row Level Security, and an AI endpoint powered by Gemini.
+        </p>
+        <p>
+          Every file is kept small and well-commented so students can read,
+          modify, and extend it.
+        </p>
+      </div>
+      <ul class="about-list">
+        <li>✅ Frontend / backend separation</li>
+        <li>🔒 Secrets stay on the server (.env)</li>
+        <li>🗄️ Supabase Postgres with RLS</li>
+        <li>🤖 Gemini AI recommendations</li>
+        <li>🚀 One-click Vercel deploy</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" class="section alt">
+    <div class="container">
+      <h2 class="section-title center">What's inside</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">🔎</div>
+          <h3>Search & Filter</h3>
+          <p>Instant search by title and filter by genre — all handled server-side.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⭐</div>
+          <h3>Reviews & Ratings</h3>
+          <p>Leave 1–5 star reviews. A live leaderboard ranks the top-rated books.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">❤️</div>
+          <h3>Favorites</h3>
+          <p>Save favorites to your device with Local Storage. No account needed.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🤖</div>
+          <h3>AI Recommendations</h3>
+          <p>Ask Gemini for personalized book picks based on mood, genre, or vibe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKS ============ -->
+  <section id="books" class="section">
+    <div class="container">
+      <h2 class="section-title">Books</h2>
+
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search by title…" aria-label="Search books" />
+        <select id="genreFilter" aria-label="Filter by genre">
+          <option value="">All genres</option>
+          <option>Fiction</option>
+          <option>Non-fiction</option>
+          <option>Sci-Fi</option>
+          <option>Fantasy</option>
+          <option>Mystery</option>
+          <option>Biography</option>
+        </select>
+        <button id="addBookBtn" class="btn btn-primary">+ Add book</button>
+      </div>
+
+      <div id="booksStatus" class="status" hidden></div>
+      <div id="booksGrid" class="cards"></div>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section id="leaderboard" class="section alt">
+    <div class="container">
+      <h2 class="section-title">🏆 Top rated</h2>
+      <p class="muted">Aggregated from the reviews table in Supabase.</p>
+      <ol id="leaderboardList" class="leaderboard"></ol>
+    </div>
+  </section>
+
+  <!-- ============ AI ============ -->
+  <section id="ai" class="section">
+    <div class="container ai-wrap">
+      <h2 class="section-title">Ask the AI Librarian</h2>
+      <p class="muted">Powered by Gemini through a secure backend endpoint.</p>
+
+      <form id="aiForm" class="ai-form" novalidate>
+        <textarea id="aiPrompt" rows="3" maxlength="2000" placeholder="e.g. Suggest 3 cozy fantasy novels for a rainy weekend"></textarea>
+        <button type="submit" class="btn btn-primary" id="aiSubmit">Get recommendations</button>
+      </form>
+
+      <div id="aiResult" class="ai-result" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section alt">
+    <div class="container contact-grid">
+      <div>
+        <h2 class="section-title">Contact</h2>
+        <p>Have questions about extending this teaching project? Send a note.</p>
+      </div>
+      <form id="contactForm" class="contact-form" novalidate>
+        <label>Name <input type="text" name="name" required minlength="2" /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Message <textarea name="message" rows="4" required minlength="10"></textarea></label>
+        <button class="btn btn-primary" type="submit">Send</button>
+        <p class="form-status" id="contactStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> BookNest · Built for learning.</p>
+      <p class="muted">Vanilla JS · Express · Supabase · Gemini</p>
+    </div>
+  </footer>
+
+  <!-- ============ ADD BOOK MODAL ============ -->
+  <div class="modal" id="bookModal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <h3>Add a book</h3>
+      <form id="bookForm" novalidate>
+        <label>Title <input name="title" required /></label>
+        <label>Author <input name="author" required /></label>
+        <label>Genre
+          <select name="genre">
+            <option>Fiction</option>
+            <option>Non-fiction</option>
+            <option>Sci-Fi</option>
+            <option>Fantasy</option>
+            <option>Mystery</option>
+            <option>Biography</option>
+          </select>
+        </label>
+        <label>Cover URL <input name="cover_url" type="url" placeholder="https://…" /></label>
+        <label>Description <textarea name="description" rows="3"></textarea></label>
+        <button class="btn btn-primary" type="submit">Save book</button>
+        <p class="form-status" id="bookFormStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>

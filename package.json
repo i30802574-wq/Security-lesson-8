@@ -1,0 +1,23 @@
+{
+  "name": "booknest",
+  "version": "1.0.0",
+  "description": "BookNest — a teaching-friendly full-stack app: Vanilla JS frontend, Node/Express backend, Supabase database, and Gemini AI recommendations.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-fetch": "^2.7.0"
+  },
+  "keywords": ["teaching", "fullstack", "express", "supabase", "gemini", "vanilla-js"],
+  "license": "MIT"
+}
